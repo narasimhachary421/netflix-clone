@@ -1,0 +1,50 @@
+{% extends 'streaming/base.html' %}
+{% load static %}
+
+{% block title %}Movies — NetflixClone{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+    <h1 class="page-title">
+        {% if genre %}{{ genre|capfirst }} Movies{% else %}All Movies{% endif %}
+    </h1>
+    <p style="color:#757575;font-size:0.9rem;">{{ movies|length }} titles</p>
+</div>
+
+<!-- GENRE FILTER -->
+<div class="genre-filter">
+    <a href="{% url 'movie_list' %}" class="filter-btn {% if not genre %}active{% endif %}">All</a>
+    <a href="?genre=action" class="filter-btn {% if genre == 'action' %}active{% endif %}">Action</a>
+    <a href="?genre=comedy" class="filter-btn {% if genre == 'comedy' %}active{% endif %}">Comedy</a>
+    <a href="?genre=drama" class="filter-btn {% if genre == 'drama' %}active{% endif %}">Drama</a>
+    <a href="?genre=horror" class="filter-btn {% if genre == 'horror' %}active{% endif %}">Horror</a>
+    <a href="?genre=sci-fi" class="filter-btn {% if genre == 'sci-fi' %}active{% endif %}">Sci-Fi</a>
+    <a href="?genre=thriller" class="filter-btn {% if genre == 'thriller' %}active{% endif %}">Thriller</a>
+    <a href="?genre=romance" class="filter-btn {% if genre == 'romance' %}active{% endif %}">Romance</a>
+    <a href="?genre=documentary" class="filter-btn {% if genre == 'documentary' %}active{% endif %}">Documentary</a>
+</div>
+
+<!-- GRID -->
+<div class="movie-grid">
+    {% for movie in movies %}
+    <a href="{% url 'movie_detail' movie.id %}" class="movie-card">
+        <div class="placeholder-thumb">🎬</div>
+        <div class="movie-card-overlay">
+            <div class="movie-card-title">{{ movie.title }}</div>
+            <div class="movie-card-meta">
+                <span class="rating-badge">⭐ {{ movie.rating }}</span>
+                <span>{{ movie.release_date.year }}</span>
+                <span>{{ movie.genre|capfirst }}</span>
+            </div>
+        </div>
+    </a>
+    {% empty %}
+    <div style="grid-column:1/-1;text-align:center;padding:4rem;color:#757575;">
+        <p style="font-size:1.2rem;margin-bottom:8px;">No movies found</p>
+        <p>Try a different genre or <a href="/admin/streaming/movie/add/" style="color:#e50914;">add movies via Admin</a></p>
+    </div>
+    {% endfor %}
+</div>
+
+{% endblock %}

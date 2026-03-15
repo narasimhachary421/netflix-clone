@@ -1,0 +1,91 @@
+{% extends 'streaming/base.html' %}
+{% load static %}
+{% load streaming_extras %}
+
+{% block title %}Home — NetflixClone{% endblock %}
+
+{% block content %}
+
+<!-- HERO BANNER -->
+{% if featured %}
+<section class="hero" style="background-image: linear-gradient(to bottom, rgba(20,20,20,0.1) 0%, rgba(20,20,20,0.9) 70%, #141414 100%), url('https://picsum.photos/seed/{{ featured.id }}/1600/900');">
+    <div class="hero-content">
+        <p class="hero-badge">Featured</p>
+        <h1 class="hero-title">{{ featured.title }}</h1>
+        <div class="hero-meta">
+            <span class="hero-rating">⭐ {{ featured.rating }}</span>
+            <span>{{ featured.release_date.year }}</span>
+            <span>{{ featured.duration }}</span>
+            <span style="text-transform:capitalize;">{{ featured.genre }}</span>
+        </div>
+        <p class="hero-desc">{{ featured.description }}</p>
+        <div class="hero-buttons">
+            <a href="{% url 'movie_detail' featured.id %}" class="btn-play">
+                ▶ Play
+            </a>
+            <a href="{% url 'movie_detail' featured.id %}" class="btn-more">
+                ℹ More Info
+            </a>
+        </div>
+    </div>
+</section>
+{% else %}
+<section class="hero">
+    <div class="hero-content">
+        <p class="hero-badge">Welcome</p>
+        <h1 class="hero-title">Start Watching Today</h1>
+        <p class="hero-desc">Unlimited movies, TV shows and more. Watch anywhere. Cancel anytime.</p>
+        <div class="hero-buttons">
+            <a href="{% url 'movie_list' %}" class="btn-play">▶ Browse Movies</a>
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- MOVIE ROWS BY GENRE -->
+{% for genre_key, genre_label in genre_map.items %}
+{% with genre_movies=movies_by_genre|get_item:genre_key %}
+{% if genre_movies %}
+<section class="content-section">
+    <h2 class="row-title">{{ genre_label }}</h2>
+    <div class="movie-row">
+        {% for movie in genre_movies %}
+        <a href="{% url 'movie_detail' movie.id %}" class="movie-card">
+            <div class="placeholder-thumb">🎬</div>
+            <div class="movie-card-overlay">
+                <div class="movie-card-title">{{ movie.title }}</div>
+                <div class="movie-card-meta">
+                    <span class="rating-badge">⭐ {{ movie.rating }}</span>
+                    <span>{{ movie.release_date.year }}</span>
+                </div>
+            </div>
+        </a>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+{% endwith %}
+{% endfor %}
+
+<!-- ALL MOVIES ROW -->
+<section class="content-section">
+    <h2 class="row-title">All Movies</h2>
+    <div class="movie-row">
+        {% for movie in movies %}
+        <a href="{% url 'movie_detail' movie.id %}" class="movie-card">
+            <div class="placeholder-thumb">🎬</div>
+            <div class="movie-card-overlay">
+                <div class="movie-card-title">{{ movie.title }}</div>
+                <div class="movie-card-meta">
+                    <span class="rating-badge">⭐ {{ movie.rating }}</span>
+                    <span>{{ movie.release_date.year }}</span>
+                </div>
+            </div>
+        </a>
+        {% empty %}
+        <p style="color:#757575;padding:2rem 0;">No movies added yet. <a href="/admin" style="color:#e50914;">Add via Admin</a></p>
+        {% endfor %}
+    </div>
+</section>
+
+{% endblock %}

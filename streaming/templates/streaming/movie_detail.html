@@ -1,0 +1,69 @@
+{% extends 'streaming/base.html' %}
+{% load static %}
+
+{% block title %}{{ movie.title }} — NetflixClone{% endblock %}
+
+{% block content %}
+
+<!-- DETAIL HERO -->
+<section class="detail-hero">
+    <div class="detail-content">
+        <div class="detail-badges">
+            <span class="badge badge-genre">{{ movie.genre|capfirst }}</span>
+            <span class="badge badge-rating">⭐ {{ movie.rating }}/10</span>
+            <span class="badge badge-year">{{ movie.release_date.year }}</span>
+            {% if movie.duration %}
+            <span class="badge badge-genre">🕐 {{ movie.duration }}</span>
+            {% endif %}
+        </div>
+        <h1 class="detail-title">{{ movie.title }}</h1>
+        <p class="detail-desc">{{ movie.description }}</p>
+        <div class="hero-buttons">
+            <button class="btn-play" onclick="document.getElementById('player').scrollIntoView({behavior:'smooth'})">
+                ▶ Play Now
+            </button>
+            <a href="{% url 'toggle_favorite' movie.id %}" class="btn-favorite {% if is_favorite %}active{% endif %}">
+                {% if is_favorite %}❤ Saved{% else %}+ My List{% endif %}
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- VIDEO PLAYER -->
+<section class="video-section" id="player">
+    <div class="video-wrapper">
+        <video controls poster="https://picsum.photos/seed/{{ movie.id }}/900/500">
+            <source src="{{ movie.video_url }}" type="video/mp4">
+            <p style="color:white;padding:1rem;">Your browser does not support the video tag.
+                <a href="{{ movie.video_url }}" style="color:#e50914;">Download instead</a>
+            </p>
+        </video>
+    </div>
+    <div style="max-width:900px;margin:1rem auto 0;padding:0 0.5rem;">
+        <h3 style="font-size:1rem;color:#b3b3b3;">{{ movie.title }} ({{ movie.release_date.year }})</h3>
+        <p style="font-size:0.85rem;color:#757575;margin-top:4px;">Released: {{ movie.release_date }} • Duration: {{ movie.duration }}</p>
+    </div>
+</section>
+
+<!-- RELATED MOVIES -->
+{% if related %}
+<section class="related-section">
+    <h2 class="row-title">More Like This</h2>
+    <div class="movie-row">
+        {% for m in related %}
+        <a href="{% url 'movie_detail' m.id %}" class="movie-card">
+            <div class="placeholder-thumb">🎬</div>
+            <div class="movie-card-overlay">
+                <div class="movie-card-title">{{ m.title }}</div>
+                <div class="movie-card-meta">
+                    <span class="rating-badge">⭐ {{ m.rating }}</span>
+                    <span>{{ m.release_date.year }}</span>
+                </div>
+            </div>
+        </a>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+
+{% endblock %}

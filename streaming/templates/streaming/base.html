@@ -1,0 +1,65 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}NetflixClone{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'streaming/style.css' %}">
+    {% block extra_head %}{% endblock %}
+</head>
+<body>
+
+{% block navbar %}
+<nav class="navbar" id="navbar">
+    <a class="navbar-brand" href="{% url 'home' %}">NETFLIXCLONE</a>
+    
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+    </button>
+
+    <ul class="navbar-nav" id="nav-menu">
+        <li><a href="{% url 'home' %}">Home</a></li>
+        <li><a href="{% url 'movie_list' %}">Movies</a></li>
+        {% if user.is_authenticated %}
+        <li><a href="{% url 'movie_list' %}?genre=action">Action</a></li>
+        <li><a href="{% url 'movie_list' %}?genre=comedy">Comedy</a></li>
+        {% endif %}
+    </ul>
+
+    <div class="navbar-right">
+        {% if user.is_authenticated %}
+            <span style="color:#b3b3b3;font-size:0.85rem;">{{ user.username }}</span>
+            <a href="{% url 'logout' %}" class="btn-nav">Sign Out</a>
+        {% else %}
+            <a href="{% url 'login' %}" class="btn-nav">Sign In</a>
+        {% endif %}
+    </div>
+</nav>
+{% endblock %}
+
+{% block content %}{% endblock %}
+
+<footer>
+    <p>© 2025 NetflixClone — Built with Django</p>
+</footer>
+
+<script>
+    // Navbar scroll effect
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+        navbar.classList.toggle('scrolled', window.scrollY > 20);
+    });
+
+    // Hamburger menu
+    const hamburger = document.getElementById('hamburger');
+    const navMenu = document.getElementById('nav-menu');
+    if (hamburger) {
+        hamburger.addEventListener('click', () => {
+            navMenu.classList.toggle('open');
+        });
+    }
+</script>
+{% block extra_scripts %}{% endblock %}
+</body>
+</html>

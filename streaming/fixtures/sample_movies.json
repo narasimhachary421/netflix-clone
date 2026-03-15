@@ -1,0 +1,122 @@
+[
+  {
+    "model": "streaming.movie",
+    "pk": 1,
+    "fields": {
+      "title": "Galactic Frontier",
+      "description": "A crew of astronauts ventures beyond the known universe, encountering civilizations that challenge everything humanity believed about its place in the cosmos.",
+      "release_date": "2024-03-15",
+      "rating": "8.7",
+      "genre": "sci-fi",
+      "thumbnail_url": "",
+      "video_url": "https://www.w3schools.com/html/mov_bbb.mp4",
+      "duration": "2h 18m",
+      "is_featured": true
+    }
+  },
+  {
+    "model": "streaming.movie",
+    "pk": 2,
+    "fields": {
+      "title": "The Last Detective",
+      "description": "A retired detective is pulled back into the world of crime when a series of impossible murders begin pointing to a ghost from his past.",
+      "release_date": "2023-11-08",
+      "rating": "8.2",
+      "genre": "thriller",
+      "thumbnail_url": "",
+      "video_url": "https://www.w3schools.com/html/mov_bbb.mp4",
+      "duration": "1h 52m",
+      "is_featured": false
+    }
+  },
+  {
+    "model": "streaming.movie",
+    "pk": 3,
+    "fields": {
+      "title": "Laughing Out Loud",
+      "description": "A stand-up comedian accidentally becomes the face of a political movement after a viral performance, leading to a hilarious spiral of fame and confusion.",
+      "release_date": "2024-01-20",
+      "rating": "7.5",
+      "genre": "comedy",
+      "thumbnail_url": "",
+      "video_url": "https://www.w3schools.com/html/mov_bbb.mp4",
+      "duration": "1h 38m",
+      "is_featured": false
+    }
+  },
+  {
+    "model": "streaming.movie",
+    "pk": 4,
+    "fields": {
+      "title": "Iron Storm",
+      "description": "Elite special forces must infiltrate a fortified mountain base to prevent a rogue general from launching a devastating cyberattack on global infrastructure.",
+      "release_date": "2023-07-04",
+      "rating": "7.8",
+      "genre": "action",
+      "thumbnail_url": "",
+      "video_url": "https://www.w3schools.com/html/mov_bbb.mp4",
+      "duration": "2h 05m",
+      "is_featured": false
+    }
+  },
+  {
+    "model": "streaming.movie",
+    "pk": 5,
+    "fields": {
+      "title": "Letters Never Sent",
+      "description": "Two strangers discover a box of unsent love letters from the 1940s and embark on a journey to find the author, falling in love along the way.",
+      "release_date": "2024-02-14",
+      "rating": "8.0",
+      "genre": "romance",
+      "thumbnail_url": "",
+      "video_url": "https://www.w3schools.com/html/mov_bbb.mp4",
+      "duration": "1h 45m",
+      "is_featured": false
+    }
+  },
+  {
+    "model": "streaming.movie",
+    "pk": 6,
+    "fields": {
+      "title": "The Whispering Dark",
+      "description": "A family moves into a remote farmhouse only to discover that the land itself seems to be alive — and hungry. A slow-burn psychological horror.",
+      "release_date": "2023-10-31",
+      "rating": "7.3",
+      "genre": "horror",
+      "thumbnail_url": "",
+      "video_url": "https://www.w3schools.com/html/mov_bbb.mp4",
+      "duration": "1h 57m",
+      "is_featured": false
+    }
+  },
+  {
+    "model": "streaming.movie",
+    "pk": 7,
+    "fields": {
+      "title": "Broken Meridian",
+      "description": "A documentary following three climate scientists racing to record the final days of a disappearing glacier before it vanishes from the earth forever.",
+      "release_date": "2024-04-22",
+      "rating": "9.1",
+      "genre": "documentary",
+      "thumbnail_url": "",
+      "video_url": "https://www.w3schools.com/html/mov_bbb.mp4",
+      "duration": "1h 29m",
+      "is_featured": false
+    }
+  },
+  {
+    "model": "streaming.movie",
+    "pk": 8,
+    "fields": {
+      "title": "Hearts Undone",
+      "description": "A celebrated surgeon must choose between the career she sacrificed everything for and the small-town life — and unexpected love — that found her.",
+      "release_date": "2023-09-12",
+      "rating": "7.9",
+      "genre": "drama",
+      "thumbnail_url": "",
+      "video_url": "https://www.w3schools.com/html/mov_bbb.mp4",
+      "duration": "2h 01m",
+      "is_featured": false
+    }
+  }
+]

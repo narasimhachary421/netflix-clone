@@ -1,0 +1,46 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In — NetflixClone</title>
+    <link rel="stylesheet" href="{% static 'streaming/style.css' %}">
+</head>
+<body class="auth-page">
+
+<nav class="auth-navbar">
+    <a class="auth-brand" href="/">NETFLIXCLONE</a>
+</nav>
+
+<div class="auth-container">
+    <div class="auth-card">
+        <h1 class="auth-title">Sign In</h1>
+
+        {% if form.non_field_errors %}
+        <div style="background:rgba(229,9,20,0.15);border:1px solid rgba(229,9,20,0.4);border-radius:4px;padding:12px;margin-bottom:1rem;color:#ff6b6b;font-size:0.9rem;">
+            {{ form.non_field_errors }}
+        </div>
+        {% endif %}
+
+        <form method="post">
+            {% csrf_token %}
+            <div class="form-group">
+                {{ form.username }}
+                {% if form.username.errors %}<ul class="errorlist">{% for e in form.username.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+            </div>
+            <div class="form-group">
+                {{ form.password }}
+                {% if form.password.errors %}<ul class="errorlist">{% for e in form.password.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+            </div>
+            <button type="submit" class="btn-auth">Sign In</button>
+        </form>
+
+        <p class="auth-footer">
+            New to NetflixClone? <a href="{% url 'register' %}">Sign up now</a>
+        </p>
+    </div>
+</div>
+
+</body>
+</html>
