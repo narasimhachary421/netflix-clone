@@ -79,3 +79,22 @@ CSRF_TRUSTED_ORIGINS = os.environ.get(
 CSRF_COOKIE_SAMESITE = 'Lax'
 SESSION_COOKIE_SAMESITE = 'Lax'
 CSRF_COOKIE_HTTPONLY = False
+# ```
+
+# Save the file ✅
+
+# ---
+
+# ### 4D — Create `.gitignore`
+
+# Open Notepad → paste this:
+# ```
+# venv/
+# __pycache__/
+# *.pyc
+# *.pyo
+# db.sqlite3
+# staticfiles/
+# .env
+# *.log
+# .DS_Store
